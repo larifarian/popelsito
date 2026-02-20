@@ -1,0 +1,713 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Popelsito - Implementierungsplan</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.1);
+            overflow: hidden;
+        }
+
+        header {
+            background: linear-gradient(135deg, #FFB5C5 0%, #A7D7F5 100%);
+            color: white;
+            padding: 60px 40px;
+            text-align: center;
+        }
+
+        header h1 {
+            font-size: 2.5em;
+            margin-bottom: 10px;
+        }
+
+        header p {
+            font-size: 1.2em;
+            opacity: 0.95;
+        }
+
+        .content {
+            padding: 40px;
+        }
+
+        h2 {
+            color: #FFB5C5;
+            margin-top: 40px;
+            margin-bottom: 20px;
+            font-size: 1.8em;
+            border-bottom: 3px solid #FFB5C5;
+            padding-bottom: 10px;
+        }
+
+        h3 {
+            color: #A7D7F5;
+            margin-top: 30px;
+            margin-bottom: 15px;
+            font-size: 1.4em;
+        }
+
+        h4 {
+            color: #666;
+            margin-top: 20px;
+            margin-bottom: 10px;
+            font-size: 1.2em;
+        }
+
+        ul, ol {
+            margin-left: 30px;
+            margin-bottom: 20px;
+        }
+
+        li {
+            margin-bottom: 10px;
+        }
+
+        .week-card {
+            background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+            border-left: 5px solid #FFB5C5;
+            padding: 25px;
+            margin: 20px 0;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+        }
+
+        .week-card h3 {
+            margin-top: 0;
+            color: #FFB5C5;
+        }
+
+        .deliverable {
+            background: #d4edda;
+            border-left: 5px solid #28a745;
+            padding: 15px;
+            margin: 15px 0;
+            border-radius: 8px;
+        }
+
+        .deliverable strong {
+            color: #28a745;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+            background: white;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+            border-radius: 8px;
+            overflow: hidden;
+        }
+
+        th {
+            background: linear-gradient(135deg, #FFB5C5 0%, #A7D7F5 100%);
+            color: white;
+            padding: 15px;
+            text-align: left;
+            font-weight: 600;
+        }
+
+        td {
+            padding: 12px 15px;
+            border-bottom: 1px solid #eee;
+        }
+
+        tr:last-child td {
+            border-bottom: none;
+        }
+
+        tr:hover {
+            background: #f8f9fa;
+        }
+
+        .badge {
+            display: inline-block;
+            padding: 5px 12px;
+            border-radius: 20px;
+            font-size: 0.85em;
+            font-weight: 600;
+            margin-right: 8px;
+            margin-bottom: 8px;
+        }
+
+        .badge-success {
+            background: #d4edda;
+            color: #28a745;
+        }
+
+        .badge-info {
+            background: #d1ecf1;
+            color: #0c5460;
+        }
+
+        .badge-warning {
+            background: #fff3cd;
+            color: #856404;
+        }
+
+        .highlight-box {
+            background: linear-gradient(135deg, #FFF4A3 0%, #FFE0B2 100%);
+            border-radius: 10px;
+            padding: 20px;
+            margin: 20px 0;
+            border-left: 5px solid #FFA726;
+        }
+
+        .tech-stack {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+            margin: 20px 0;
+        }
+
+        .tech-item {
+            background: white;
+            border: 2px solid #e9ecef;
+            border-radius: 10px;
+            padding: 20px;
+            text-align: center;
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+
+        .tech-item:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+        }
+
+        .tech-item strong {
+            display: block;
+            color: #FFB5C5;
+            margin-bottom: 5px;
+        }
+
+        code {
+            background: #f4f4f4;
+            padding: 2px 6px;
+            border-radius: 4px;
+            font-family: 'Courier New', monospace;
+            font-size: 0.9em;
+        }
+
+        pre {
+            background: #282c34;
+            color: #abb2bf;
+            padding: 20px;
+            border-radius: 10px;
+            overflow-x: auto;
+            margin: 20px 0;
+        }
+
+        pre code {
+            background: transparent;
+            color: inherit;
+            padding: 0;
+        }
+
+        .cost-summary {
+            background: linear-gradient(135deg, #d4edda 0%, #c3e6cb 100%);
+            border-radius: 10px;
+            padding: 25px;
+            margin: 20px 0;
+            text-align: center;
+        }
+
+        .cost-summary h3 {
+            color: #28a745;
+            margin-top: 0;
+        }
+
+        .cost-amount {
+            font-size: 3em;
+            color: #28a745;
+            font-weight: bold;
+            margin: 10px 0;
+        }
+
+        .timeline {
+            background: white;
+            border-radius: 10px;
+            padding: 20px;
+            margin: 20px 0;
+        }
+
+        .timeline-item {
+            display: flex;
+            margin-bottom: 20px;
+            position: relative;
+            padding-left: 40px;
+        }
+
+        .timeline-item::before {
+            content: '';
+            position: absolute;
+            left: 10px;
+            top: 8px;
+            width: 15px;
+            height: 15px;
+            background: #FFB5C5;
+            border-radius: 50%;
+            border: 3px solid white;
+            box-shadow: 0 0 0 2px #FFB5C5;
+        }
+
+        .timeline-item::after {
+            content: '';
+            position: absolute;
+            left: 17px;
+            top: 23px;
+            width: 2px;
+            height: calc(100% + 20px);
+            background: #e9ecef;
+        }
+
+        .timeline-item:last-child::after {
+            display: none;
+        }
+
+        .checkmark {
+            color: #28a745;
+        }
+
+        .clock {
+            color: #FFA726;
+        }
+
+        @media print {
+            body {
+                background: white;
+                padding: 0;
+            }
+
+            .container {
+                box-shadow: none;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🎨 Popelsito E-Commerce Website</h1>
+            <p>Implementierungsplan für Martha Guevara</p>
+        </header>
+
+        <div class="content">
+            <div class="highlight-box">
+                <h3>📌 Projekt-Übersicht</h3>
+                <p><strong>Ziel:</strong> Funktionsfähiger Online-Shop für handgemalte Aquarell-Drucke</p>
+                <p><strong>Timeline:</strong> 4-6 Wochen bis zum Launch</p>
+                <p><strong>Marken:</strong> Popelsito (Kinder) + Martha Guevara (Erwachsene - Phase 2)</p>
+            </div>
+
+            <h2>💰 Kosten-Übersicht</h2>
+
+            <div class="cost-summary">
+                <h3>MVP Monatliche Kosten</h3>
+                <div class="cost-amount">~€1</div>
+                <p>(nur Domain) + 1,4-2,5% Transaktionsgebühren</p>
+            </div>
+
+            <table>
+                <thead>
+                    <tr>
+                        <th>Service</th>
+                        <th>Kosten</th>
+                        <th>Status</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>Hosting (Vercel)</td>
+                        <td>€0</td>
+                        <td><span class="badge badge-success">Free Tier</span></td>
+                    </tr>
+                    <tr>
+                        <td>Datenbank (SQLite)</td>
+                        <td>€0</td>
+                        <td><span class="badge badge-success">Lokal</span></td>
+                    </tr>
+                    <tr>
+                        <td>Domain (.com)</td>
+                        <td>€1/Monat</td>
+                        <td><span class="badge badge-info">Jährlich</span></td>
+                    </tr>
+                    <tr>
+                        <td>Stripe</td>
+                        <td>1,4% + €0,25</td>
+                        <td><span class="badge badge-warning">Pro Transaktion</span></td>
+                    </tr>
+                    <tr>
+                        <td>PayPal</td>
+                        <td>2,49% + €0,35</td>
+                        <td><span class="badge badge-warning">Pro Transaktion</span></td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <h2>🛠️ Tech-Stack</h2>
+
+            <div class="tech-stack">
+                <div class="tech-item">
+                    <strong>Framework</strong>
+                    <div>Next.js 14</div>
+                </div>
+                <div class="tech-item">
+                    <strong>CMS</strong>
+                    <div>Payload CMS</div>
+                </div>
+                <div class="tech-item">
+                    <strong>Datenbank</strong>
+                    <div>SQLite</div>
+                </div>
+                <div class="tech-item">
+                    <strong>Zahlungen</strong>
+                    <div>Stripe + PayPal</div>
+                </div>
+                <div class="tech-item">
+                    <strong>Hosting</strong>
+                    <div>Vercel</div>
+                </div>
+                <div class="tech-item">
+                    <strong>Styling</strong>
+                    <div>Tailwind CSS</div>
+                </div>
+            </div>
+
+            <h2>🎯 MVP-Scope (Phase 1)</h2>
+
+            <h3>✅ Was ist enthalten:</h3>
+            <ul>
+                <li><span class="checkmark">✓</span> Produktkatalog mit Bildern und Beschreibungen</li>
+                <li><span class="checkmark">✓</span> Produkt-Detailseiten mit <strong>Stories</strong> (Key Feature!)</li>
+                <li><span class="checkmark">✓</span> Warenkorb-Funktionalität</li>
+                <li><span class="checkmark">✓</span> Zahlungsabwicklung (Stripe + PayPal)</li>
+                <li><span class="checkmark">✓</span> Nur Deutsch</li>
+                <li><span class="checkmark">✓</span> Nur Popelsito-Marke</li>
+                <li><span class="checkmark">✓</span> Responsives Design</li>
+                <li><span class="checkmark">✓</span> Basis-SEO</li>
+            </ul>
+
+            <h3>⏳ Was kommt später:</h3>
+            <ul>
+                <li><span class="clock">⏰</span> Martha Guevara Marke (Phase 2)</li>
+                <li><span class="clock">⏰</span> Spanische Übersetzung (Phase 3)</li>
+                <li><span class="clock">⏰</span> Peru/Yape-Zahlungen (Phase 4)</li>
+                <li><span class="clock">⏰</span> Erweiterte Features (Kundenkonto, Newsletter, etc.)</li>
+            </ul>
+
+            <h2>📅 6-Wochen-Plan</h2>
+
+            <div class="week-card">
+                <h3>Woche 1: Projekt-Setup & Grundgerüst</h3>
+                <h4>Tag 1-2: Initialisierung</h4>
+                <ul>
+                    <li>Next.js 14 Projekt erstellen mit TypeScript</li>
+                    <li>Payload CMS installieren und konfigurieren</li>
+                    <li>SQLite Datenbank einrichten</li>
+                    <li>Git Repository initialisieren</li>
+                    <li>Tailwind CSS konfigurieren</li>
+                </ul>
+
+                <h4>Tag 3-5: Payload CMS Setup</h4>
+                <ul>
+                    <li>Products Collection erstellen</li>
+                    <li>Media Collection konfigurieren</li>
+                    <li>Orders Collection erstellen</li>
+                    <li>Admin-Zugang einrichten</li>
+                    <li>Test-Daten hinzufügen</li>
+                </ul>
+
+                <div class="deliverable">
+                    <strong>✅ Deliverable:</strong> Projekt läuft lokal auf <code>localhost:3000</code>, Payload Admin unter <code>/admin</code> erreichbar
+                </div>
+            </div>
+
+            <div class="week-card">
+                <h3>Woche 2: Frontend - Produktseiten</h3>
+                <h4>Tag 1-2: Design System</h4>
+                <ul>
+                    <li>Farb-Schema definieren (Pink, Blue, Yellow, Green, Purple)</li>
+                    <li>Typografie festlegen (Quicksand, Caveat)</li>
+                    <li>Basis-Komponenten: Button, Card, Container, Heading</li>
+                    <li>Layout: Header, Footer, Navigation</li>
+                </ul>
+
+                <h4>Tag 3-5: Produktseiten</h4>
+                <ul>
+                    <li>Homepage mit Hero-Bereich und Featured Products</li>
+                    <li>Produktliste-Seite mit Grid-Layout</li>
+                    <li>Produktdetail-Seite mit <strong>Story-Bereich</strong></li>
+                    <li>Next.js Image Optimization</li>
+                </ul>
+
+                <div class="deliverable">
+                    <strong>✅ Deliverable:</strong> Alle Produktseiten funktional, responsive Design, Daten aus CMS geladen
+                </div>
+            </div>
+
+            <div class="week-card">
+                <h3>Woche 3: Warenkorb & Checkout UI</h3>
+                <h4>Tag 1-2: Warenkorb</h4>
+                <ul>
+                    <li>Zustand State Management</li>
+                    <li>"In den Warenkorb"-Funktionalität</li>
+                    <li>Warenkorb-Seite mit Artikelliste</li>
+                    <li>Warenkorb-Badge im Header</li>
+                    <li>LocalStorage für Persistenz</li>
+                </ul>
+
+                <h4>Tag 3-5: Checkout-Seite</h4>
+                <ul>
+                    <li>Checkout-Formular (Adresse, E-Mail, Telefon)</li>
+                    <li>Formular-Validierung (react-hook-form + zod)</li>
+                    <li>Bestellübersicht</li>
+                    <li>Versandkosten-Logik</li>
+                </ul>
+
+                <div class="deliverable">
+                    <strong>✅ Deliverable:</strong> Warenkorb voll funktionsfähig, Checkout-Formular validiert, noch keine Zahlungen
+                </div>
+            </div>
+
+            <div class="week-card">
+                <h3>Woche 4: Zahlungsintegration</h3>
+                <h4>Tag 1-2: Stripe Checkout</h4>
+                <ul>
+                    <li>Stripe Account erstellen (Test Mode)</li>
+                    <li>Stripe SDK installieren</li>
+                    <li>API Route für Checkout Session</li>
+                    <li>Success/Cancel Pages</li>
+                </ul>
+
+                <h4>Tag 3: PayPal Integration</h4>
+                <ul>
+                    <li>PayPal Developer Account</li>
+                    <li>PayPal SDK einbinden</li>
+                    <li>PayPal Button implementieren</li>
+                </ul>
+
+                <h4>Tag 4-5: Webhooks & Bestätigung</h4>
+                <ul>
+                    <li>Stripe Webhook einrichten</li>
+                    <li>Bestellstatus aktualisieren</li>
+                    <li>Bestellbestätigungs-Seite</li>
+                    <li>Testen mit Test Cards</li>
+                </ul>
+
+                <div class="deliverable">
+                    <strong>✅ Deliverable:</strong> Funktionierender Checkout mit Stripe + PayPal, Test-Zahlungen erfolgreich
+                </div>
+            </div>
+
+            <div class="week-card">
+                <h3>Woche 5: Content & Polish</h3>
+                <h4>Tag 1-2: Echte Inhalte</h4>
+                <ul>
+                    <li>Popelsito Logo einbinden</li>
+                    <li>10-20 echte Produkte hinzufügen</li>
+                    <li>Über-Uns-Seite erstellen</li>
+                    <li>Impressum & Datenschutz</li>
+                </ul>
+
+                <h4>Tag 3-4: UX-Verbesserungen</h4>
+                <ul>
+                    <li>Loading States (Skeleton Screens)</li>
+                    <li>Error States (404, Fehlerseiten)</li>
+                    <li>Toast Notifications</li>
+                    <li>SEO Meta Tags</li>
+                    <li>Sitemap generieren</li>
+                </ul>
+
+                <h4>Tag 5: Testing</h4>
+                <ul>
+                    <li>Kompletter Durchlauf testen</li>
+                    <li>Mobile Testing</li>
+                    <li>Browser Testing</li>
+                    <li>Performance Check (Lighthouse)</li>
+                    <li>Accessibility Basics</li>
+                </ul>
+
+                <div class="deliverable">
+                    <strong>✅ Deliverable:</strong> Website mit echten Produkten, professionelles Design, getestet und funktionsfähig
+                </div>
+            </div>
+
+            <div class="week-card">
+                <h3>Woche 6: Deployment & Launch 🚀</h3>
+                <h4>Tag 1-2: Deployment-Vorbereitung</h4>
+                <ul>
+                    <li>Domain kaufen und DNS konfigurieren</li>
+                    <li>Umgebungsvariablen für Production</li>
+                    <li>E-Mail-Service einrichten (Resend)</li>
+                    <li>Datenbank-Backup-Strategie</li>
+                </ul>
+
+                <h4>Tag 3: Production Deployment</h4>
+                <ul>
+                    <li>Vercel Deployment durchführen</li>
+                    <li>Custom Domain verbinden</li>
+                    <li>SSL/HTTPS verifizieren</li>
+                    <li>Webhooks auf Production-URL setzen</li>
+                </ul>
+
+                <h4>Tag 4-5: Launch & Monitoring</h4>
+                <ul>
+                    <li>Finale Test-Bestellung in Production</li>
+                    <li>Error Tracking einrichten</li>
+                    <li>Analytics einrichten</li>
+                    <li>Dokumentation für Martha</li>
+                    <li>Soft Launch</li>
+                    <li><strong>Offizieller Launch! 🎉</strong></li>
+                </ul>
+
+                <div class="deliverable">
+                    <strong>✅ Deliverable:</strong> Website LIVE unter eigener Domain, Zahlungen funktionieren, bereit für echte Kunden!
+                </div>
+            </div>
+
+            <h2>🧪 Testing</h2>
+
+            <h3>Stripe Test Cards</h3>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Typ</th>
+                        <th>Kartennummer</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>Success</td>
+                        <td><code>4242 4242 4242 4242</code></td>
+                    </tr>
+                    <tr>
+                        <td>3D Secure</td>
+                        <td><code>4000 0027 6000 3184</code></td>
+                    </tr>
+                    <tr>
+                        <td>Decline</td>
+                        <td><code>4000 0000 0000 0002</code></td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <h3>Lighthouse-Ziele</h3>
+            <ul>
+                <li><strong>Performance:</strong> >80 (MVP), >90 (später)</li>
+                <li><strong>Accessibility:</strong> >90</li>
+                <li><strong>Best Practices:</strong> >90</li>
+                <li><strong>SEO:</strong> 100</li>
+            </ul>
+
+            <h2>🚀 Post-MVP Erweiterungen</h2>
+
+            <div class="timeline">
+                <div class="timeline-item">
+                    <div>
+                        <strong>Phase 2: Martha Guevara Marke</strong> (2-3 Wochen)
+                        <br>Brands Collection, URL-Struktur, Brand-Styling
+                    </div>
+                </div>
+                <div class="timeline-item">
+                    <div>
+                        <strong>Phase 3: Spanische Übersetzung</strong> (2-3 Wochen)
+                        <br>next-intl, Locale-Routing, UI-Übersetzungen
+                    </div>
+                </div>
+                <div class="timeline-item">
+                    <div>
+                        <strong>Phase 4: Peru-Features</strong> (1-2 Wochen)
+                        <br>Währungsumrechnung, Yape-Integration, Peru-Versand
+                    </div>
+                </div>
+                <div class="timeline-item">
+                    <div>
+                        <strong>Phase 5+: Weitere Features</strong>
+                        <br>Kundenkonto, Bewertungen, Newsletter, Blog, etc.
+                    </div>
+                </div>
+            </div>
+
+            <h2>✅ Pre-Launch Checklist</h2>
+
+            <table>
+                <thead>
+                    <tr>
+                        <th>Task</th>
+                        <th>Status</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>Alle Test-Daten gelöscht</td>
+                        <td>☐</td>
+                    </tr>
+                    <tr>
+                        <td>Echte Produkte vorhanden</td>
+                        <td>☐</td>
+                    </tr>
+                    <tr>
+                        <td>Impressum & Datenschutz vollständig</td>
+                        <td>☐</td>
+                    </tr>
+                    <tr>
+                        <td>Stripe auf Live Mode</td>
+                        <td>☐</td>
+                    </tr>
+                    <tr>
+                        <td>PayPal auf Live Mode</td>
+                        <td>☐</td>
+                    </tr>
+                    <tr>
+                        <td>Webhooks auf Production-URL</td>
+                        <td>☐</td>
+                    </tr>
+                    <tr>
+                        <td>E-Mail-Versand funktioniert</td>
+                        <td>☐</td>
+                    </tr>
+                    <tr>
+                        <td>Domain korrekt verbunden</td>
+                        <td>☐</td>
+                    </tr>
+                    <tr>
+                        <td>SSL/HTTPS funktioniert</td>
+                        <td>☐</td>
+                    </tr>
+                    <tr>
+                        <td>Test-Bestellung in Production</td>
+                        <td>☐</td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <div class="highlight-box" style="margin-top: 40px;">
+                <h3>🎯 Zusammenfassung</h3>
+                <p><strong>Was wir bauen:</strong> Ein schlanker E-Commerce-Shop für Popelsito-Kinderprodukte mit Storytelling-Fokus</p>
+                <p><strong>Technologie:</strong> Next.js 14 + Payload CMS + Stripe/PayPal auf Vercel</p>
+                <p><strong>Timeline:</strong> 4-6 Wochen bis zum Launch</p>
+                <p><strong>Kosten:</strong> ~€1/Monat + ~2% Transaktionsgebühren</p>
+                <p><strong>Nächster Schritt:</strong> Woche 1 starten - Projekt-Setup! 🚀</p>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

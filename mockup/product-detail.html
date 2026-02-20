@@ -1,0 +1,370 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Der freundliche Bär - Popelsito</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'popelsito-pink': '#FFB5C5',
+                        'popelsito-blue': '#A7D7F5',
+                        'popelsito-yellow': '#FFF4A3',
+                        'popelsito-green': '#B8E6C9',
+                        'popelsito-purple': '#D5B3E8',
+                    }
+                }
+            }
+        }
+    </script>
+    <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@300;400;500;600;700&family=Caveat:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Quicksand', sans-serif;
+        }
+        .font-handwriting {
+            font-family: 'Caveat', cursive;
+        }
+    </style>
+</head>
+<body class="bg-gray-50">
+    <!-- Navigation -->
+    <nav class="bg-white shadow-sm sticky top-0 z-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-20">
+                <div class="flex items-center">
+                    <a href="index.html" class="text-3xl font-bold font-handwriting text-popelsito-pink">
+                        🎨 Popelsito
+                    </a>
+                </div>
+                <div class="hidden md:flex space-x-8">
+                    <a href="index.html" class="text-gray-600 hover:text-popelsito-pink transition">Home</a>
+                    <a href="products.html" class="text-gray-900 font-medium hover:text-popelsito-pink transition">Produkte</a>
+                    <a href="index.html#about" class="text-gray-600 hover:text-popelsito-pink transition">Über uns</a>
+                    <a href="#contact" class="text-gray-600 hover:text-popelsito-pink transition">Kontakt</a>
+                </div>
+                <div class="flex items-center space-x-4">
+                    <button class="relative p-2 text-gray-600 hover:text-popelsito-pink transition">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z"></path>
+                        </svg>
+                        <span class="absolute -top-1 -right-1 bg-popelsito-pink text-white text-xs rounded-full w-5 h-5 flex items-center justify-center">4</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Breadcrumbs -->
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6">
+        <nav class="text-sm text-gray-600">
+            <a href="index.html" class="hover:text-popelsito-pink">Home</a>
+            <span class="mx-2">→</span>
+            <a href="products.html" class="hover:text-popelsito-pink">Produkte</a>
+            <span class="mx-2">→</span>
+            <span class="text-gray-900">Der freundliche Bär</span>
+        </nav>
+    </div>
+
+    <!-- Product Detail -->
+    <section class="py-8">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid md:grid-cols-2 gap-12">
+                <!-- Product Images -->
+                <div>
+                    <!-- Main Image -->
+                    <div class="bg-gradient-to-br from-popelsito-pink/20 to-popelsito-yellow/20 rounded-3xl p-8 mb-4 shadow-2xl">
+                        <div class="aspect-square bg-white rounded-2xl flex items-center justify-center">
+                            <span class="text-[200px]">🐻</span>
+                        </div>
+                    </div>
+
+                    <!-- Thumbnail Gallery -->
+                    <div class="grid grid-cols-4 gap-4">
+                        <button class="bg-gradient-to-br from-popelsito-pink/20 to-popelsito-yellow/20 rounded-xl p-3 border-2 border-popelsito-pink">
+                            <div class="aspect-square bg-white rounded-lg flex items-center justify-center">
+                                <span class="text-4xl">🐻</span>
+                            </div>
+                        </button>
+                        <button class="bg-gradient-to-br from-popelsito-pink/10 to-popelsito-yellow/10 rounded-xl p-3 hover:border-2 hover:border-popelsito-pink transition">
+                            <div class="aspect-square bg-white rounded-lg flex items-center justify-center">
+                                <span class="text-4xl">🐻</span>
+                            </div>
+                        </button>
+                        <button class="bg-gradient-to-br from-popelsito-pink/10 to-popelsito-yellow/10 rounded-xl p-3 hover:border-2 hover:border-popelsito-pink transition">
+                            <div class="aspect-square bg-white rounded-lg flex items-center justify-center">
+                                <span class="text-4xl">🐻</span>
+                            </div>
+                        </button>
+                        <button class="bg-gradient-to-br from-popelsito-pink/10 to-popelsito-yellow/10 rounded-xl p-3 hover:border-2 hover:border-popelsito-pink transition">
+                            <div class="aspect-square bg-white rounded-lg flex items-center justify-center">
+                                <span class="text-4xl">🐻</span>
+                            </div>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Product Info -->
+                <div>
+                    <h1 class="text-4xl font-bold text-gray-900 mb-4">
+                        Der freundliche Bär
+                    </h1>
+
+                    <div class="flex items-center gap-4 mb-6">
+                        <div class="text-4xl font-bold text-popelsito-pink">29,90 €</div>
+                        <div class="text-sm text-gray-600">inkl. MwSt. zzgl. Versand</div>
+                    </div>
+
+                    <div class="bg-popelsito-green/10 border-l-4 border-popelsito-green px-6 py-4 rounded-lg mb-6">
+                        <div class="flex items-center gap-2 text-popelsito-green font-semibold">
+                            <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 20 20">
+                                <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"/>
+                            </svg>
+                            <span>Auf Lager - Versand in 1-2 Werktagen</span>
+                        </div>
+                    </div>
+
+                    <div class="mb-8">
+                        <h3 class="font-semibold text-gray-900 mb-3">Beschreibung</h3>
+                        <p class="text-gray-600 leading-relaxed">
+                            Ein wunderschöner, handgemalter Aquarell-Druck eines freundlichen Bären.
+                            Mit seinen sanften Farben und dem liebevollen Ausdruck ist dieser Bär der
+                            perfekte Begleiter für jedes Kinderzimmer. Gedruckt auf hochwertigem
+                            Aquarellpapier (300g/m²) mit Pigmenttinten für lange Haltbarkeit.
+                        </p>
+                    </div>
+
+                    <!-- Product Details -->
+                    <div class="bg-gray-100 rounded-2xl p-6 mb-8">
+                        <h3 class="font-semibold text-gray-900 mb-4">Produktdetails</h3>
+                        <ul class="space-y-3 text-sm text-gray-600">
+                            <li class="flex items-start">
+                                <span class="text-popelsito-pink mr-2">✓</span>
+                                <span><strong>Format:</strong> A3 (29,7 x 42 cm)</span>
+                            </li>
+                            <li class="flex items-start">
+                                <span class="text-popelsito-pink mr-2">✓</span>
+                                <span><strong>Papier:</strong> Aquarellpapier 300g/m²</span>
+                            </li>
+                            <li class="flex items-start">
+                                <span class="text-popelsito-pink mr-2">✓</span>
+                                <span><strong>Druck:</strong> Professioneller Giclée-Druck mit Pigmenttinten</span>
+                            </li>
+                            <li class="flex items-start">
+                                <span class="text-popelsito-pink mr-2">✓</span>
+                                <span><strong>Rahmen:</strong> Ohne Rahmen (kann separat bestellt werden)</span>
+                            </li>
+                            <li class="flex items-start">
+                                <span class="text-popelsito-pink mr-2">✓</span>
+                                <span><strong>Herstellung:</strong> Nachhaltig in Deutschland produziert</span>
+                            </li>
+                        </ul>
+                    </div>
+
+                    <!-- Add to Cart -->
+                    <div class="space-y-4">
+                        <div class="flex gap-4">
+                            <div class="flex items-center border-2 border-gray-300 rounded-lg">
+                                <button class="px-4 py-2 hover:bg-gray-100 transition">-</button>
+                                <input type="number" value="1" class="w-16 text-center border-x-2 border-gray-300 py-2" min="1">
+                                <button class="px-4 py-2 hover:bg-gray-100 transition">+</button>
+                            </div>
+                            <button class="flex-1 bg-popelsito-pink text-white px-8 py-4 rounded-full font-semibold hover:bg-popelsito-pink/90 transition transform hover:scale-105 shadow-lg">
+                                In den Warenkorb
+                            </button>
+                        </div>
+                        <button class="w-full bg-gray-900 text-white px-8 py-4 rounded-full font-semibold hover:bg-gray-800 transition">
+                            Jetzt kaufen
+                        </button>
+                    </div>
+
+                    <!-- Features -->
+                    <div class="grid grid-cols-3 gap-4 mt-8 pt-8 border-t">
+                        <div class="text-center">
+                            <div class="text-2xl mb-2">🚚</div>
+                            <div class="text-xs text-gray-600">Kostenloser<br>Versand ab 50€</div>
+                        </div>
+                        <div class="text-center">
+                            <div class="text-2xl mb-2">🌿</div>
+                            <div class="text-xs text-gray-600">Nachhaltig<br>produziert</div>
+                        </div>
+                        <div class="text-center">
+                            <div class="text-2xl mb-2">💝</div>
+                            <div class="text-xs text-gray-600">Liebevoll<br>verpackt</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- STORY SECTION - Key Feature! -->
+    <section class="py-20 bg-gradient-to-br from-popelsito-pink/10 via-popelsito-yellow/10 to-popelsito-blue/10">
+        <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="bg-white rounded-3xl shadow-2xl overflow-hidden">
+                <!-- Story Header -->
+                <div class="bg-gradient-to-br from-popelsito-pink to-popelsito-yellow p-8 text-center">
+                    <h2 class="text-4xl font-bold text-white mb-2 font-handwriting">
+                        ✨ Die Geschichte vom freundlichen Bären ✨
+                    </h2>
+                    <p class="text-white/90">
+                        Eine Geschichte von Martha Guevara
+                    </p>
+                </div>
+
+                <!-- Story Content -->
+                <div class="p-12">
+                    <div class="prose prose-lg max-w-none">
+                        <p class="text-lg leading-relaxed text-gray-700 mb-6">
+                            Tief im Wald, wo die Sonnenstrahlen durch das Blätterdach tanzen und der
+                            Duft von Tannennadeln in der Luft liegt, lebt ein ganz besonderer Bär.
+                            Sein Fell ist weich wie Samt und seine Augen funkeln wie zwei Sterne am
+                            Nachthimmel.
+                        </p>
+
+                        <p class="text-lg leading-relaxed text-gray-700 mb-6">
+                            Dieser Bär ist nicht wie andere Bären. Er liebt es, Honig zu sammeln –
+                            nicht für sich selbst, sondern um ihn mit seinen Freunden zu teilen.
+                            Jeden Morgen macht er sich auf den Weg durch den Wald und besucht seine
+                            Freunde: das flinke Eichhörnchen, den weisen Uhu und die singenden Vögel.
+                        </p>
+
+                        <p class="text-lg leading-relaxed text-gray-700 mb-6">
+                            Aber das Besondere an diesem Bären ist seine Gabe: Wenn kleine Kinder
+                            Angst im Dunkeln haben, erscheint er in ihren Träumen. Mit seinem sanften
+                            Lächeln und seiner warmen Umarmung nimmt er alle Sorgen und Ängste fort.
+                            Er flüstert ihnen zu: "Du bist mutig, du bist stark, und ich bin immer bei dir."
+                        </p>
+
+                        <p class="text-lg leading-relaxed text-gray-700 mb-8">
+                            Deshalb ist dieser freundliche Bär mehr als nur ein Bild an der Wand –
+                            er ist ein treuer Beschützer, ein kuscheliger Freund und ein Symbol für
+                            Mut und Geborgenheit. Wenn dein Kind ihn anschaut, soll es wissen:
+                            Du bist nie allein. Der freundliche Bär wacht über dich.
+                        </p>
+
+                        <!-- Artist Note -->
+                        <div class="bg-popelsito-yellow/20 rounded-2xl p-8 border-l-4 border-popelsito-yellow">
+                            <div class="flex items-start gap-4">
+                                <div class="w-16 h-16 bg-white rounded-full flex items-center justify-center flex-shrink-0 text-3xl shadow-lg">
+                                    🎨
+                                </div>
+                                <div>
+                                    <h4 class="font-semibold text-gray-900 mb-2 text-xl">Von der Künstlerin</h4>
+                                    <p class="text-gray-600 italic">
+                                        "Dieser Bär hat eine besondere Bedeutung für mich. Als meine Tochter klein war,
+                                        hatte sie oft Angst im Dunkeln. Eines Abends malte ich spontan diesen Bären für
+                                        sie – mit sanften Aquarellfarben und einem liebevollen Ausdruck. Ab diesem Tag
+                                        schlief sie ruhiger. Der Bär war ihr Beschützer geworden. Dieses Bild möchte ich
+                                        nun mit anderen Familien teilen, damit auch ihre Kinder diese Geborgenheit spüren können."
+                                    </p>
+                                    <p class="text-gray-900 font-semibold mt-3 font-handwriting text-xl">
+                                        - Martha Guevara
+                                    </p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Related Products -->
+    <section class="py-20 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <h2 class="text-3xl font-bold text-gray-900 mb-8 text-center">
+                Das könnte dir auch <span class="font-handwriting text-popelsito-pink">gefallen</span>
+            </h2>
+
+            <div class="grid md:grid-cols-4 gap-6">
+                <!-- Related Product 1 -->
+                <a href="#" class="group">
+                    <div class="bg-gradient-to-br from-popelsito-blue/20 to-popelsito-green/20 rounded-2xl p-6 mb-4 transform group-hover:scale-105 transition duration-300 shadow-lg">
+                        <div class="aspect-square bg-white rounded-xl flex items-center justify-center">
+                            <span class="text-6xl">🦋</span>
+                        </div>
+                    </div>
+                    <h3 class="text-sm font-semibold text-gray-900 mb-1">Tanzende Schmetterlinge</h3>
+                    <span class="text-lg font-bold text-popelsito-blue">34,90 €</span>
+                </a>
+
+                <!-- Related Product 2 -->
+                <a href="#" class="group">
+                    <div class="bg-gradient-to-br from-popelsito-green/20 to-popelsito-yellow/20 rounded-2xl p-6 mb-4 transform group-hover:scale-105 transition duration-300 shadow-lg">
+                        <div class="aspect-square bg-white rounded-xl flex items-center justify-center">
+                            <span class="text-6xl">🦊</span>
+                        </div>
+                    </div>
+                    <h3 class="text-sm font-semibold text-gray-900 mb-1">Der schlaue Fuchs</h3>
+                    <span class="text-lg font-bold text-popelsito-green">32,90 €</span>
+                </a>
+
+                <!-- Related Product 3 -->
+                <a href="#" class="group">
+                    <div class="bg-gradient-to-br from-popelsito-purple/20 to-popelsito-pink/20 rounded-2xl p-6 mb-4 transform group-hover:scale-105 transition duration-300 shadow-lg">
+                        <div class="aspect-square bg-white rounded-xl flex items-center justify-center">
+                            <span class="text-6xl">🌙</span>
+                        </div>
+                    </div>
+                    <h3 class="text-sm font-semibold text-gray-900 mb-1">Mond & Sterne</h3>
+                    <span class="text-lg font-bold text-popelsito-purple">31,90 €</span>
+                </a>
+
+                <!-- Related Product 4 -->
+                <a href="#" class="group">
+                    <div class="bg-gradient-to-br from-popelsito-yellow/20 to-popelsito-pink/20 rounded-2xl p-6 mb-4 transform group-hover:scale-105 transition duration-300 shadow-lg">
+                        <div class="aspect-square bg-white rounded-xl flex items-center justify-center">
+                            <span class="text-6xl">🐰</span>
+                        </div>
+                    </div>
+                    <h3 class="text-sm font-semibold text-gray-900 mb-1">Hoppehas auf Wiese</h3>
+                    <span class="text-lg font-bold text-popelsito-pink">28,90 €</span>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-gray-900 text-white py-12">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid md:grid-cols-4 gap-8 mb-8">
+                <div>
+                    <h3 class="text-2xl font-handwriting text-popelsito-pink mb-4">Popelsito</h3>
+                    <p class="text-gray-400">Aquarell-Kunst für Kinder, mit Liebe gestaltet</p>
+                </div>
+                <div>
+                    <h4 class="font-semibold mb-4">Shop</h4>
+                    <ul class="space-y-2 text-gray-400">
+                        <li><a href="products.html" class="hover:text-white transition">Alle Produkte</a></li>
+                        <li><a href="#" class="hover:text-white transition">Neuheiten</a></li>
+                        <li><a href="#" class="hover:text-white transition">Bestseller</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="font-semibold mb-4">Über uns</h4>
+                    <ul class="space-y-2 text-gray-400">
+                        <li><a href="index.html#story" class="hover:text-white transition">Unsere Geschichte</a></li>
+                        <li><a href="#" class="hover:text-white transition">Die Künstlerin</a></li>
+                        <li><a href="#" class="hover:text-white transition">Kontakt</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="font-semibold mb-4">Rechtliches</h4>
+                    <ul class="space-y-2 text-gray-400">
+                        <li><a href="#" class="hover:text-white transition">Impressum</a></li>
+                        <li><a href="#" class="hover:text-white transition">Datenschutz</a></li>
+                        <li><a href="#" class="hover:text-white transition">AGB</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="border-t border-gray-800 pt-8 text-center text-gray-400">
+                <p>&copy; 2024 Popelsito by Martha Guevara. Alle Rechte vorbehalten.</p>
+            </div>
+        </div>
+    </footer>
+</body>
+</html>
